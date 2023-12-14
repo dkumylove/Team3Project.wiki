@@ -17,7 +17,9 @@
    - 객체를 생성하고 의존 객체를 주입하는 기능을 제공
    - 특정 객체가 필요한 곳에 객체를 제공
 
+
 ---
+
 
 ### 2) 스프링 DI(Dependency Injection - 의존주입)
 소프트웨어 공학에서 사용되는 디자인패턴중 하나이고, 의존성 주입을 자동으로 처리하는 방식
@@ -32,7 +34,7 @@
 <img src="https://blogfiles.pstatic.net/MjAyMzEyMTNfMjg3/MDAxNzAyNDA1MTcwMzM3.MbIPEb7YUawbwVLumN_bUK7Vi3srUZqAzscyi6pEmkog.qpywnAEIMB9xaj6gtHwyVhObYoy3uvifrnxlleA29pIg.PNG.dkumylove/image.png" width="70%" >
 
 **1. 필드 방식**
-```
+```java
 @Autowired
 private MemberDao memberDao;
 ```
@@ -42,7 +44,7 @@ private MemberDao memberDao;
    - 가끔 특별한 상황에서 사용한다.
 
 **2. SETTER 주입**
-```
+```java
 public class ListService {
     private MemberDao memberDao;
 
@@ -56,13 +58,13 @@ public class ListService {
    - 선택, 변경 가능성이 있는 의존관계에 사용되며 스프링빈을 선택적으로 등록이 가능
 
 **3. 생성자 주입**
-```
+```java
 @Bean
 public MemberDao memberDao() {
 	return new MemberDao();
 }
 ```
-```
+```java
 public class JoinService {
     private MemberDao memberDao;
 
@@ -83,9 +85,10 @@ public class JoinService {
 
 ---
 
+
 ### 3) 의존성 자동 주입
 - 의존 대상을 설정 코드에서 직접 주입하기 않고 스프링이 자동으로 의존하는 빈 객체를 주입해주는 기능
-- 스프링에서 의존 자동 주입을 설정하려면 **컴포넌트 스캔 (Component Scan)방식**과 **@Autowired 애노테이션 방식**을 사용
+- 스프링에서 의존 자동 주입을 설정하려면 **@Autowired 애노테이션 방식**을 사용
 - **@Autowired**
    - 스프링이 알아서 의존 객체를 찾아서 주입
    - 의존을 주입할 대상에 @Autowired 애노테이션을 붙이기만 하면 된다.
@@ -94,19 +97,67 @@ public class JoinService {
    - @Autowired 애노테이션은 메서드에도 붙일 수 있다.
    - @Autowired 애노테이션을 필드나 세터 메서드에 붙이면 스프링은 타입이 일치하는 빈 객체를 찾아서 주입한다.
 
+
 ---
+
 
 ### 4) 컴포넌트 스캔
+- 자동 주입과 함께 사용되는 추가 기능
+- 스프링이 직접 클래스를 검색해서 빈으로 등록해주는 기능
+- 설정 클래스에 빈으로 등록하지 않아도 원하는 클래스를 빈으로 등록할 수 있으므로 컴포넌트 스캔 기능을 사용하면 설정 코드가 크게 줄어든다
+- **@Component**
+   - 스프링으로 검색해서 빈으로 등록할 수 있으려면 클래스에 @Component 애노테이션을 붙여야 한다.
+   - @Component 애노테이션은 해당 클래스를 스캔 대상으로 표시
+```java
+@Component
+public class MemberDao {
+	...
+}
+```
+   - @Component 애노테이션 값을 주면 그 값을 빈 이름으로 사용
+```java
+@Component("infoPrinter")
+public class MemberInfoPrinter {
+	...
+}
+```
+- **@ComponentScan**
+   - @Component 애노테이션을 붙인 클래스를 스캔해서 스프링 빈으로 등록하려면 설정 클래스에 @ComponentScan 애노테이션을 적용해야 한다. 
+```java
+@Configuration
+@ComponentScan(basePackages= {"spring"})
+public class AppCtx {
+	@Bean
+	public MemberPrinter memberPrinter() {
+		return new MemberPrinter();
+	}
+}
+```
+- 기본 스캔 대상
+   - @Component 
+   - @Service 
+   - 특정 기능, 역활과 연관된 애노테이션
+      - @Configuration : 설정 클래스임을 알려주는 애노테이션 
+      - @Repository : 저장소
+      - @Controller : WebMVC 프레임워크
+      - @RestController WebMVC 프레임워크
+      - @ControllerAdvice WebMVC 프레임워크
+      - @RestControllerAdvice WebMVC 프레임워크
+      - @Aspect : AOP 관련 
 
+>- @Component : 개발자가 작성한 class를 기반으로 실행시점에 인스턴스 객체를 1회(싱글톤) 생성
+>- @Controller, @Service, @Repository 는 모두 @Component 이며 실행시점에 자동으로 의존성을 주입
+>- @Bean : 개발자가 작성한 method를 기반으로 메서드에서 반환하는 객체를 인스턴스 객체로 1회(싱글톤) 생성
 
 ---
+
 
 ### 5) 빈라이프사이클 
 - 객체 또는 컴포넌트의 생명주기를 나타내는 용어
 - 객체지향 프로그래밍과 프레임워크 기반 개발에서 주로 사용 됨
 - 스프링 컨테이너는 빈 객체의 라이프사이클을 관리함
 
-> 객체 생성 -> 의존 설정 -> 초기화 -> 소멸
+> **객체 생성 -> 의존 설정 -> 초기화 -> 소멸**
 
   1. 스프링 컨테이너를 초기화할 때 스프링 컨테이너는 가장 먼저 빈 객체를 생성하고 의존을 설정한다.
   2. 의존 자동 주입을 통한 의존 설정이 이 시점에 수행된다.
@@ -118,6 +169,8 @@ public class JoinService {
 - 스프링이 이러한 작업을 대신 처리한다.
 - 이는 코드의 모듈성과 재사용성을 높이는 데 도움이 된다.
 
+
 ---
+
 
 ### 6) AOP 

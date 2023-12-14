@@ -1,4 +1,4 @@
-# team study 1st
+# team study 1st - 웹기초
 🗓️ 스터디 기간 : 12/10 ~ 12/15
 
 ---

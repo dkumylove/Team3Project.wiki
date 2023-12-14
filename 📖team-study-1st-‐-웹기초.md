@@ -60,7 +60,21 @@
 ---
 
 
-### 4) 응답 전문(헤더, 바디)
+### 4) 응답 전문(헤더, 바디)(response)
+- 헤더(header)
+   - 응답 데이터에 대한 정보
+      - ex) Content-Type : 응답 Body 데이터 종류 (text/html, application/json, image/png ...)
+      - 브라우저가 해석하고 그에 맞게 출력해줌
+   - 응답 상태 코드
+   - 응답 서버 정보
+   - 서버쪽 → 브라우저 쪽 명령
+      - Location: 주소 → 브라우저 주소 이동
+      - Set-Cookie: 키=값; 키=값 → 브라우저 쿠키 저장소 저장
+      - Content-Disposition: attachment="파일명" → 출력을 파일로 변경 : 다운로드
+      - Refresh: 초 -> 초 주기마다 브라우저 새로고침
+- 바디(body)
+   - 응답 데이터
+   - 클라이언트가 보게되는 웹페이지
 
 
 ---

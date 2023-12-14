@@ -16,6 +16,10 @@
    - 응답은 HTTP 상태 코드(200 OK, 404 Not Found 등), 헤더, 본문 등의 정보를 포함하고 있다
 <img src="https://blogfiles.pstatic.net/MjAyMzEyMDRfMjg2/MDAxNzAxNjIxMDcwNzAz.9lrRBdNjeUX2JXslyLw_yt9OKDlg5hLv3nCalTwHUYYg.hogWeKE825ZGhvxIFgeyQpd8GNbFJ5XMxNxUUyUnN4Ug.PNG.dkumylove/image.png">
 
+
+---
+
+
 ### 2) HTTP 
 - HTTP ( HyperText Transfer Protocol) 웹 상에서 정보를 주고받기 위한 표준 프로토콜
 - HTML 문서와 같은 리소스들을 가져올 수 있도록 해주는 프로토콜
@@ -24,9 +28,43 @@
    - 네트워크 환경에서 클라이언트와 서버 간 통신을 조정하는 규칙과 규약을 정의한 프로토콜
 > HTTP는 따로 암호화 과정을 거치지 않기 때문에 중간에 패킷을 가로챌 수 있고, 수정할 수 있다. 따라서 보안이 취약해짐을 알 수 있다. 이를 보완하기 위해 나온 것이 HTTPS이다. 중간에 암호화 계층을 거쳐서 패킷을 암호화한다.
 
-### 3) 요청 전문(헤더, 바디)
+
+---
+
+
+### 3) 요청 전문(헤더, 바디) (request)
+- 헤더(header) : 사용자 정보가 담겨있음
+   - 요청 URL : 자원의 위치를 구분하는 구분
+   - 요청 PATH
+   - 요청 브라우저 설정(언어 - Accept-Language, 브라우저 종류 - User-Agent)
+      - 언어 - Accept-Language : 웹페이지가 가지고있는 기본자료를 참고하여 적용하는
+      - 브라우저 종류 - User-Agen : 현재 사용자가 사용하고 있는 브라우저의 종류 - 사용자 경험을 향상시키지 위해서 / 사용자가 사용하고 있는 ui에 맞는
+   - 요청 쪽 IP
+   - 요청 방식 (GET : 조회, POST : 작성)
+      - get방식 : 조회/ 자원을 얻어오는 것/ 자원을 서버에서 조회하는 것
+      - post방식 : 작성/ 서버쪽 데이터 변화/ 서버쪽에 변화를 일으킬만한 작성을 하는
+   - 쿠키 : 개인서비스 제공기술/ 개인화된 서비스를 위한 기술/ 브라우저는 요청시마다 해더에 담아서 서버로 쿠키를 보냄/ 서버는 브라우저가 보낸 쿠키 데이터를 조회해서 응답함
+   - 요청 바디 데이터 형식(Content-Type)
+- 바디(body) : 데이터가 담겨있음
+   - 요청 쪽 전송 데이터(POST)/ 데이터가 담겨서 감
+      - ex) 요청 헤더
+         - Content-Type: application/x-www-form-urlencoded;
+      - ex) 요청 바디
+         - 키=값&키=값
+         - 값 → URL 인코딩(16진수로 변환)
+   - 요청 헤더
+      - Content-Type: application/json;
+   - 요청 바디
+      - { "키": "값", "키": "값" }
+
+---
+
 
 ### 4) 응답 전문(헤더, 바디)
+
+
+---
+
 
 ### 5) 요청 방식(GET, POST, PUT, PATCH, DELETE 등)
 클라이언트가 서버에 데이터를 전송하여 응답을 요청할때 사용하는 방식
@@ -50,6 +88,9 @@
 - **OPTIONS**
    - 요청을 하기 전에 통신 옵션을 설명하기 위해 사용
 > GET 메서드 같은 경우네는 브라우저에서 캐싱(기억)할 수도 있으므로 같은 주소로 GET 요청을 할 때 서버에서 가져오는 것이 아니라 캐시에서 가져올 수도 있다.
+
+
+---
 
 
 ### 6) 응답 상태(2xx, 3xx, 4xx, 5xx)<br>

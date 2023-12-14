@@ -5,8 +5,18 @@
 ## 스프링
 
 ### 1) DI란?
-객체 간의 결합을 느슨하게 만들고 코드의 유연성과 재사용성을 높이는 핵심 개념<br>
-객체가 직접 필요한 의존 객체를 생성하는 것이 아니라, 외부에서 주입된 객체를 사용하는 방식
+- Dependency Injection : 의존주입
+- **의존(Dependency)**
+   - 협동, 상호작용 
+   - 객체 간의 의존을 의미
+   - 변경에 의해 영향을 받는 관계를 의미
+- 객체 간의 결합을 느슨하게 만들고 코드의 **유연성**과 **재사용성**을 높이는 핵심 개념<br>
+- 의존하는 객체를 직접 생성하는 대신 의존 객체를 전달 받는 방식
+- DI를 통해 객체 간의 관계를 동적으로 주입하여 유연성을 확보
+- 객체 조립기
+   - 객체를 생성하고 의존 객체를 주입하는 기능을 제공
+   - 특정 객체가 필요한 곳에 객체를 제공
+<img src="https://blogfiles.pstatic.net/MjAyMzEyMTNfMjg3/MDAxNzAyNDA1MTcwMzM3.MbIPEb7YUawbwVLumN_bUK7Vi3srUZqAzscyi6pEmkog.qpywnAEIMB9xaj6gtHwyVhObYoy3uvifrnxlleA29pIg.PNG.dkumylove/image.png" width="70%" >
 
 ### 2) 스프링 DI(Dependency Injection - 의존주입)
 

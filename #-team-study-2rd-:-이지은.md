@@ -68,6 +68,24 @@
 ---
 
 ### 3) 메서드
+- 필드를 읽고 수정하는 역할
+- 다른 객체를 생성해서 다양한 기능을 수행
+- 객체간의 데이터를 전달하는 수단
+- 외부(호출한곳)로부터 매개값을 받아 실행에 이용
+- 실행 후 결과 값을 외부(호출한 곳)로 리턴할 (돌려줄) 수 도 있다
+- 객체의 동작에 해당하는 중괄호{ } 블록
+- 메소드 호출시 중괄호 블록에 있는 모든 코드들이 일괄적으로 실행
+<br>
+
+- 구성요소
+   - 리턴타입 : 메소드가 리턴하는 결과의 타입을 표시
+   - 메소드이름 : 메소드의 기능이 드러나도록 식별자 규칙에 맞게 이름을 지어줌(동사형이름)
+   - 매개변수선언 : 메소드를 실행할 떄 필요한 데이터를 받기 위한 변수 선언
+   - 메소드실행블록 : 실행할 코드를 작성
+
+<img src="https://postfiles.pstatic.net/MjAyMzA5MTdfMjc2/MDAxNjk0ODg5NTA0NjM3.YYgzj7YN-LY5QDKSRA0WmhExf3AxTuDdnQDVTHSjrVog.9cYb-RBi3RX3uGmv5wfMgM9jqHOf_6BtsTVrUrUlSgcg.PNG.dkumylove/image.png?type=w773" />
+
+[클래스) 메소드(Method)](https://blog.naver.com/dkumylove/223213561198)
 
 ---
 
@@ -83,6 +101,8 @@
 
 <img src="https://postfiles.pstatic.net/MjAyMzEyMjBfMjkg/MDAxNzAzMDAxMDE0NTcy.s9dXGJIVSk-wG397nKYfelQy-tJQvT8zZa5HSf3SHFYg.UTpmtTUcxNqUWKwnvXK86EFEcEh-wQCjJ2XSiUyOqXMg.PNG.dkumylove/image.png?type=w773" />
 <img src="https://postfiles.pstatic.net/MjAyMzA5MThfNDMg/MDAxNjk1MDMyMTI1ODYz.CQtdoYn7qczhw-wJukPsRBZeHsQvyIt0oG85Iqr3Hz4g.473OtrtVWRiNKdkoxByW-VXMAPd6p86e5NFC9KXvkHQg.PNG.dkumylove/image.png?type=w773" />
+
+[클래스) 패키지와 접근 제한자](https://blog.naver.com/dkumylove/223214667151)
 
 ---
 

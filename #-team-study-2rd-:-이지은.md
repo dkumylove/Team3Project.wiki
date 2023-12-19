@@ -50,7 +50,6 @@
 ---
 
 ### 5) 상속과 다형성
-
 #### 상속
 - **상속(inheritance)** : 부모가 자식에게 물려주는 행위
 - 자식은 상속을 통해 부모가 물려준 것을 자연스럽게 이용
@@ -100,7 +99,6 @@ class 하위클래스 extends 상위클래스 {
 ---
 
 ### 6) 메서드 재정의
-
 #### 메소드 재정의(Overriding)☆☆☆
 - 부모 메소드를 자식 클래스에서 다시 정의 하는 것
 - 다형성에서 가장 중요하다
@@ -128,6 +126,41 @@ class 하위클래스 extends 상위클래스 {
 ---
 
 ### 7) 추상클래스/인터페이스
+#### 추상클래스
+- 추상적 → 정해지지 않은
+   - 메서드의 구현 내용이 정해지지 않은 
+   - 공통적인
+- 구제적 → 정해진 
+- **구체적인 않은 클래스** 라는 뜻 
+- 구현체가 없는 메서드가 포함된 클래스 : 추상메서드 
+- 설계의 틀 
+- 추상 클래스 : **abstract 예약어**가 필요 
+- 완전히 구현된 인스턴스 메서드 정의 가능 : 하위 클래스의 공통기능
+- 다형성, 오버라이딩해서 사용
+- 추상클래스는 다형성에 많이 사용
+- 인스턴스로 생성할 수 없다.
+- **다중 상속 불가능** → 한번말 상속받을 수 있다.
+- **추상클래스의 목적** : 공통적인 기능을 하는 객체들의 추숭화로 객체를 생성하는 것이 아닌 상속을 위한 슈퍼 클래스로 활용
+- 추상메서드와 인스턴스메서드(공통기능 : 완전히 구현되어있음) 존재
+
+​<img src="https://postfiles.pstatic.net/MjAyMzA5MjFfNjMg/MDAxNjk1MjkxMjIwMjM2.FT70QQfMnIRLgxVgDgOQAiYXvCjkcc8sXpDgSnREfEkg.klVq1lzOTQe62TxM5TdqsDYESLz52ZsCLCmpQEIfkUMg.PNG.dkumylove/image.png?type=w773" width="60%"/>
+
+
+#### 인터페이스
+- API(Application Programming Interface)
+- 클래스 혹은 프로그램이 제공하는 기능을 명시적으로 선언하는 역할
+- 설계 목적인 특수한 용도의 클래스
+- 추상메서드와 상수로만 이루어져있다.
+- 추상 메서드만 정의
+- 구현된 코드가 없기 때문에 인스턴스를 생성할 수 없다.
+- 객체의 사용방법을 정의한 타입
+- 개발 코드와 객체가 서로 통신하는 접점 역할
+
+​<img src="https://blogfiles.pstatic.net/MjAyMzA5MjJfOTcg/MDAxNjk1MzQ1NDAwNDEz.5BtFG9qzJwg4e88waE2YtmKuGT_OOx72XmWHSFlMjeYg.vpprY8uYn0bSAPki3R4sq2MiQRn2ByxzETw-FCnbc74g.PNG.dkumylove/image.png?type=w1" width="80%"/>
+
+​<img src="https://postfiles.pstatic.net/MjAyMzEyMTlfMTk3/MDAxNzAyOTgwMTYyMjMw.dOicnty3B3B0GxqUHDzob8qDPgkbHwLFDTauZuzqz_8g.tH54dR-zp0CuycOX4eO90LuePGnSTvXA_LycKCwRiqwg.PNG.dkumylove/image.png?type=w773" width="110%"/>
+
+
 
 ---
 

@@ -46,6 +46,17 @@
 ---
 
 ### 4) 접근제어자
+- 접근을 제한 하기 위해 사용
+   - 클래스와 인터페이스를 다른 패키지에서 사용하지 못하도록 막을 필요한 경우
+   - 객체 생성을 막기 위해 생성자를 호출하지 못하게 하거나 필드나 메소드를 사용하지 못하도록 막아야 되는 경우
+- 접근 제한자의 종류
+   - public 접근 제한자 : 외부 클래스가 자유롭게 사용할 수 있도록 함
+   - protected 접근 제한자 : 같은 패키지 또는 자식 클레스 에서 사용 할 수 있도록 함
+   - degault 접근 제한자 : 같은 패키지에 소속된 클래스에서만 사용 할 수 있도록 함
+   - private 접근 제한자 : 개인적인 것이라 외부에서 사용 될 수 없도록 함
+
+<img src="https://postfiles.pstatic.net/MjAyMzEyMjBfMjkg/MDAxNzAzMDAxMDE0NTcy.s9dXGJIVSk-wG397nKYfelQy-tJQvT8zZa5HSf3SHFYg.UTpmtTUcxNqUWKwnvXK86EFEcEh-wQCjJ2XSiUyOqXMg.PNG.dkumylove/image.png?type=w773" />
+<img src="https://postfiles.pstatic.net/MjAyMzA5MThfNDMg/MDAxNjk1MDMyMTI1ODYz.CQtdoYn7qczhw-wJukPsRBZeHsQvyIt0oG85Iqr3Hz4g.473OtrtVWRiNKdkoxByW-VXMAPd6p86e5NFC9KXvkHQg.PNG.dkumylove/image.png?type=w773" />
 
 ---
 

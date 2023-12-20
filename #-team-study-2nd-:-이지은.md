@@ -1,4 +1,4 @@
-# team study 2rd : 이지은
+# team study 2nd : 이지은
 
 🗓️ 스터디 기간 : 12/18~12/24
 

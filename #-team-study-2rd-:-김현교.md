@@ -1,1 +1,0 @@
-# team study 2rd : 김현교

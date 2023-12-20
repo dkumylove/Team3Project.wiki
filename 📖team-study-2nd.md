@@ -1,4 +1,4 @@
-# team study 2rd 
+# team study 2nd 
 🗓️ 스터디 기간 : 12/18~12/24
 
 ---

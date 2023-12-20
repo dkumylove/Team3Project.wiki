@@ -1,8 +1,16 @@
-# team study 2nd : 김혜정
-
 <html>
 <body>
-<!--StartFragment--><ol>
+<!--StartFragment--><ul>
+<li>용어정리
+*객체 : 객체 지향 프로그램의 대상, 생성된 인스턴스
+*클래스 : 객체를 프로그래밍 하기 위해 코드로 만든 상태
+*인스턴스 : 클래스가 메모리에 생성된 상태
+*멤버변수 : 클래스의 속성, 특징
+*메서드 : 멤버 변수를 이용하여 클래스의 기능을 구현
+*참조 변수 : 메모리에 생성된 인스턴스를 가리키는 변수
+*참조 값 : 생성된 인스턴스의 메모리 주소 값</li>
+</ul>
+<ol>
 <li>
 <p>클래스와 객체</p>
 <ul>
@@ -79,6 +87,6 @@
 
 </li>
 </ol>
-<!-- notionvc: e11924ab-2a4d-4df5-9c87-89ccde7bc6ea --><!--EndFragment-->
+<!-- notionvc: 3bdf5966-aaa7-4da8-8c19-c7fb51fc4627 --><!--EndFragment-->
 </body>
 </html>

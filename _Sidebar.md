@@ -2,7 +2,7 @@
 
 ## 📖team study
 <details>
-<summary> 1st</summary>
+<summary>1st</summary>
 <div markdown="1">
 
 - [study : 웹기초](https://github.com/dkumylove/Team3Project/wiki/%F0%9F%93%96team-study-1st-%E2%80%90-%EC%9B%B9%EA%B8%B0%EC%B4%88)

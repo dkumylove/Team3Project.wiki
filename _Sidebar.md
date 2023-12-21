@@ -1,9 +1,15 @@
 ### 📝객체지향 설계의 5원칙 [SOLID](https://github.com/dkumylove/Team3Project/wiki/%F0%9F%93%9D%EA%B0%9D%EC%B2%B4%EC%A7%80%ED%96%A5-%EC%84%A4%EA%B3%84%EC%9D%98-5%EC%9B%90%EC%B9%99-SOLID)
 
 ## 📖team study
-### 1st
+<details>
+<summary> 1st</summary>
+<div markdown="1">
+
 - [study : 웹기초](https://github.com/dkumylove/Team3Project/wiki/%F0%9F%93%96team-study-1st-%E2%80%90-%EC%9B%B9%EA%B8%B0%EC%B4%88)
 - [study : 스프링](https://github.com/dkumylove/Team3Project/wiki/%F0%9F%93%96team-study-1st-%E2%80%90-%EC%8A%A4%ED%94%84%EB%A7%81)
+</div>
+</details>
+
 
 ### 2rd [[ study topics ]](https://github.com/dkumylove/Team3Project/wiki/%F0%9F%93%96team-study-2nd)
 - study : [김현교](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-2nd-:-%EA%B9%80%ED%98%84%EA%B5%90)

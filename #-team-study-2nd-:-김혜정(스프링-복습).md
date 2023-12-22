@@ -1,56 +1,43 @@
-- 스프링 웹 MVC 프레임워크
-    - 스프링 웹 MVC 프레임워크 : 웹 모듈. Model, View, Controller 세가지 구성요서를 사용해 사용자의 다양한 HTTP Request를 처리하고 단순한 텍스트 형식의 응답부터 REST 형식의 응답은 물론 View를 표시하는 html을 return하는 응답까지 다양한 응답을 할 수 있도록 도와주는 프레임워크이다. 
-    Spring MVC를 사용하면 Model, View, Controller 모두를 인터페이스를 사용해 구격화해놓아 유연하고 확장성 있게 웹 어플리케이션을 설계할수 있다.
-    - Spring MVC의 구조 (**DispatcherServlet, Handler, ModelAndView, ViewResolver**)
+- 스프링 웹 MVC 프레임워크 : 웹 모듈. Model, View, Controller 세가지 구성요서를 사용해 사용자의 다양한 HTTP Request를 처리하고 단순한 텍스트 형식의 응답부터 REST 형식의 응답은 물론 View를 표시하는 html을 return하는 응답까지 다양한 응답을 할 수 있도록 도와주는 프레임워크이다. 
+Spring MVC를 사용하면 Model, View, Controller 모두를 인터페이스를 사용해 구격화해놓아 유연하고 확장성 있게 웹 어플리케이션을 설계할수 있다.
+- Spring MVC의 구조 (**DispatcherServlet, Handler, ModelAndView, ViewResolver**)
+    
+    ![Untitled](https://prod-files-secure.s3.us-west-2.amazonaws.com/d3ed57aa-e8b3-4f6c-a76f-92fd0dcc2cca/5f68aebd-84d6-4d64-b97f-20315bc1d6ac/Untitled.png)
+    
+    - **DispatcherServlet** (Front Controller) : 제일 앞단에서 HTTP Request를 처리하는 Controller
+    - Spring MVC에서는 HTTP Request가 오면 : DispatcherServlet이 HTTP Request를 처리할 Controller를 지정한다(= Super Controller 역할)
+    -DispacherServlet을 사용하면 서블릿으로 등록하면서 모든 경로에 (urlPatterns=”/”)에 대해 매핑한다.
+    - **Handler** (**Controller**) : HTTP Request를 처리하고 Model을 만들고 View를 지정
+    - DispatcherServlet에 의해 Controller가 배정되면 : Controller는 HTTP Request를 처리하고 필요한 데이터를 뽑아 Model에 저장한다.
+    +) HTTP Request에 따라서 HTTP가 보여줄 View Name을 지정한다. 이곳에서 View Name 뿐만 아니라 직접 View를 반환할수도 있지만, View에 Model의 데이터를 세팅하지는 않는다
+    - **ModelAndView** : Controller에 의해 반환된 Model과 View가 Wrapping된 객체
         
-        <img src="https://prod-files-secure.s3.us-west-2.amazonaws.com/d3ed57aa-e8b3-4f6c-a76f-92fd0dcc2cca/5f68aebd-84d6-4d64-b97f-20315bc1d6ac/Untitled.png)](data:image/png;base64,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" />
+        ** **Model** : Map<String, Value>형태의 데이터 저장소
+                → HTTP Request 속의 데이터를 파싱해 Key-Value 쌍으로 만들어 저장
+                → 데이터를 처리해 정제된 데이터를 저장하는곳
+                → View를 그리기 위해 사용된다
         
-        - **DispatcherServlet** (Front Controller) : 제일 앞단에서 HTTP Request를 처리하는 Controller
-        - Spring MVC에서는 HTTP Request가 오면 : DispatcherServlet이 HTTP Request를 처리할 Controller를 지정한다(= Super Controller 역할)
-        -DispacherServlet을 사용하면 서블릿으로 등록하면서 모든 경로에 (urlPatterns=”/”)에 대해 매핑한다.
-        - **Handler** (**Controller**) : HTTP Request를 처리하고 Model을 만들고 View를 지정
-        - DispatcherServlet에 의해 Controller가 배정되면 : Controller는 HTTP Request를 처리하고 필요한 데이터를 뽑아 Model에 저장한다.
-        +) HTTP Request에 따라서 HTTP가 보여줄 View Name을 지정한다. 이곳에서 View Name 뿐만 아니라 직접 View를 반환할수도 있지만, View에 Model의 데이터를 세팅하지는 않는다
-        - **ModelAndView** : Controller에 의해 반환된 Model과 View가 Wrapping된 객체
-            
-            ** **Model** : Map<String, Value>형태의 데이터 저장소
-                    → HTTP Request 속의 데이터를 파싱해 Key-Value 쌍으로 만들어 저장
-                    → 데이터를 처리해 정제된 데이터를 저장하는곳
-                    → View를 그리기 위해 사용된다
-            
-            ```java
-            public ModelAndView(String viewName, @Nullable Map<String, ?> model){
-            	this.view = viewName;
-            	if (modle != null) {
-            		getModelMap().addAllAttributes(model);
-            	}
-            }
-            ```
-            
-            ** **View, ViewName** : ViewResolver에서 그릴 View지정
-                    → ModelAndView 내부에는 View 혹은 ViewName이 있는데, View가 지정되더라도 데이터가 세팅된 View가 지정되지 않는다.
-                    → 정제된 데이터로 뷰 생성
-            
-        - **ViewResolver** : ModelAndView 를 처리하여 View 그리기
-        - 모델에 저장된 데이터를 사용해 뷰를 그려준다. 뷰는 그대로 유저에게 반환된다.
-    - ****Spring MVC의 동작 방식****
+        ```java
+        public ModelAndView(String viewName, @Nullable Map<String, ?> model){
+        	this.view = viewName;
+        	if (modle != null) {
+        		getModelMap().addAllAttributes(model);
+        	}
+        }
+        ```
         
-        ![**동작 순서
-        1.** 핸들러 조회 : 핸들러 매핑을 통해 URL에 매핑된 핸들러(컨트롤러)를 조회한다.
-        2. 핸들러 어댑터 조회 : 핸들러를 실행할 수 있는 핸들러 어댑터를 조회한다.
-        3. 핸들러 어댑터 실행 : 핸들러 어댑터를 실행한다.
-        4. 핸들러 실행 : 핸들러 어댑터가 실제 핸들러를 실행한다.
-        5. ModelAndView 반환 : 핸들러 어댑터는 핸들러가 반환하는 정보를 ModelAndView로 변환하여 반환한다.
-        6. viewResolver 호출 : 뷰 리졸버를 찾고 실행한다.
-        7. View 반환 : 뷰 리졸버는 뷰의 논리 이름을 물리 이름으로 바꾸고, 렌더링 역할을 담당하는 뷰 객체를 반환한다.
-        8. 뷰 렌더링 : 뷰를 통해 뷰를 렌더링한다](https://prod-files-secure.s3.us-west-2.amazonaws.com/d3ed57aa-e8b3-4f6c-a76f-92fd0dcc2cca/257bb584-82b7-4f1a-9231-00aa7ccbb2d3/Untitled.png)
+        ** **View, ViewName** : ViewResolver에서 그릴 View지정<br>
+                → ModelAndView 내부에는 View 혹은 ViewName이 있는데, View가 지정되더라도 데이터가 세팅된 View가 지정되지 않는다.<br>
+                → 정제된 데이터로 뷰 생성<br>
         
-        **동작 순서
-        1.** 핸들러 조회 : 핸들러 매핑을 통해 URL에 매핑된 핸들러(컨트롤러)를 조회한다.
-        2. 핸들러 어댑터 조회 : 핸들러를 실행할 수 있는 핸들러 어댑터를 조회한다.
-        3. 핸들러 어댑터 실행 : 핸들러 어댑터를 실행한다.
-        4. 핸들러 실행 : 핸들러 어댑터가 실제 핸들러를 실행한다.
-        5. ModelAndView 반환 : 핸들러 어댑터는 핸들러가 반환하는 정보를 ModelAndView로 변환하여 반환한다.
-        6. viewResolver 호출 : 뷰 리졸버를 찾고 실행한다.
-        7. View 반환 : 뷰 리졸버는 뷰의 논리 이름을 물리 이름으로 바꾸고, 렌더링 역할을 담당하는 뷰 객체를 반환한다.
-        8. 뷰 렌더링 : 뷰를 통해 뷰를 렌더링한다
+    - **ViewResolver** : ModelAndView 를 처리하여 View 그리기<br>
+    - 모델에 저장된 데이터를 사용해 뷰를 그려준다. 뷰는 그대로 유저에게 반환된다. <br>
+- ****Spring MVC의 동작 방식****
+1. 핸들러 조회 : 핸들러 매핑을 통해 URL에 매핑된 핸들러(컨트롤러)를 조회한다.<br>
+2. 핸들러 어댑터 조회 : 핸들러를 실행할 수 있는 핸들러 어댑터를 조회한다.<br>
+3. 핸들러 어댑터 실행 : 핸들러 어댑터를 실행한다.<br>
+4. 핸들러 실행 : 핸들러 어댑터가 실제 핸들러를 실행한다.<br>
+5. ModelAndView 반환 : 핸들러 어댑터는 핸들러가 반환하는 정보를 ModelAndView로 변환하여 반환한다.<br>
+6. viewResolver 호출 : 뷰 리졸버를 찾고 실행한다.<br>
+7. View 반환 : 뷰 리졸버는 뷰의 논리 이름을 물리 이름으로 바꾸고, 렌더링 역할을 담당하는 뷰 객체를 반환한다.<br>
+8. 뷰 렌더링 : 뷰를 통해 뷰를 렌더링한다<br>

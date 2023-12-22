@@ -1,3 +1,5 @@
+### 3. 스프링 웹 MVC - 설정, 프레임워크 동작방식
+
 - 스프링 웹 MVC 프레임워크 : 웹 모듈. Model, View, Controller 세가지 구성요서를 사용해 사용자의 다양한 HTTP Request를 처리하고 단순한 텍스트 형식의 응답부터 REST 형식의 응답은 물론 View를 표시하는 html을 return하는 응답까지 다양한 응답을 할 수 있도록 도와주는 프레임워크이다. 
 Spring MVC를 사용하면 Model, View, Controller 모두를 인터페이스를 사용해 구격화해놓아 유연하고 확장성 있게 웹 어플리케이션을 설계할수 있다.
 - Spring MVC의 구조 (**DispatcherServlet, Handler, ModelAndView, ViewResolver**)

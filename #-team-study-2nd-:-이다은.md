@@ -205,7 +205,7 @@ int executeUpdate(..) : 반영된 레코드 개수 반환
 /* Query given SQL to create a prepared statement from SQL and a list of arguments to bind to the query, mapping each row to a result object via a RowMapper. */
 ```
 
-- rowmapper : 변환, 검색 db에서 가져온 데이터를 가지고 원하는 데이터 객체로 변환해줌
+- `RowMapper<T>` : 변환, 검색 db에서 가져온 데이터를 가지고 원하는 데이터 객체로 변환해줌
 - `...` : 가변적
 
 <br>
@@ -218,6 +218,8 @@ new RowMapper<Member>() {
     }
 });
 ```
+> RowMapper는 JDBC 결과셋에서 각 행(row)의 데이터를 어떻게 추출할지 정의한 인터페이스로서 구현을 통해 ResultSet에서 읽은 데이터를 자바 객체의 setter메서드를 통해 매핑할 수 있다.
+
 
 <br>
 

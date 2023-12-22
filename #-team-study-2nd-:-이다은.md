@@ -63,6 +63,13 @@
 - 익명 내부 클래스 (Anonymous Inner Class)
 이름이 없는 내부 클래스로, 주로 인터페이스나 추상 클래스의 인스턴스를 생성하는 데 사용됩니다.
 
+<br>
+<br>
+<br>
+<br>
+
+___
+
 ## 📕 JDBCTemplate 이란?
 
 _JdbcTemplate은 **스프링 프레임워크에서 제공하는 JDBC(Java Database Connectivity)** 기반의 데이터베이스 액세스를 단순화하고 편리하게 처리하기 위한 **클래스**이다. JDBC는 자바에서 데이터베이스와의 연결을 관리하고 SQL 쿼리를 실행하는 데 사용되는 표준 API이며, JdbcTemplate은 이러한 JDBC 기능을 더 편리하게 사용할 수 있도록 스프링에서 제공하는 도구 중 하나이다._

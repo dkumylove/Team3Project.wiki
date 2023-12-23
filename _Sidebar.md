@@ -14,6 +14,7 @@
 <summary>2nd : java/ spring</summary> 
 <div markdown="1">
 
+#### 2nd [[ study topics ]](https://github.com/dkumylove/Team3Project/wiki/%F0%9F%93%96team-study-2nd)
 - study : [김현교](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-2nd-:-%EA%B9%80%ED%98%84%EA%B5%90)
 - study : [김혜정 : java](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-2nd-:-%EA%B9%80%ED%98%9C%EC%A0%95)
 - study : [김혜정 : spring](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-2nd-:-%EA%B9%80%ED%98%9C%EC%A0%95(%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B3%B5%EC%8A%B5))

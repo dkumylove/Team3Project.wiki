@@ -321,9 +321,9 @@ class Box<T> { // 지네릭 타입 T를 선언
 4. 함수형 인터페이스(Functional Interface)
 5. 함수형 인터페이스 타입의 매개변수와 반환 타입
 
-6. java.util.function패키지
+6. **java.util.function패키지**
 - 함수형 인터페이스의 많이 사용하는 유형을 미리 정의
-- 유형정리하고 암기가 어느정도 필요함
+- 유형정리하고 **암기가 어느정도 필요함**
    - 1) 매개변수가 없고, 반환값이 있는 형태
       - R supplier()
          - : R get()
@@ -391,4 +391,108 @@ class Box<T> { // 지네릭 타입 T를 선언
 --- 
 
 ### 5) 스트림
+#### 스트림(Stream)
+1. 스트림이란?
+- java.util.stream
+- 데이터 소스가 무엇이든 간에 같은 방식으로 다룰 수 있게 데이터를 추상화 하고 데이터를 다루는데 자주 사용되는 메서드들을 정의해 놓음
+   - 배열이든, 컬렉션이든
+   - Stream 객체로 변환하면 동일한 방식으로 처리 가능
+   - + 편의 기능
+- 스트림은 데이터 소스를 변경하지 않는다.
+- 스트림은 일회용이다.
+- 스트림은 작업을 내부 반복으로 처리한다. : for문을 사용하는 일이 줄어든다.
+
+- 기능이 다르기 떄문에 각자 정해진 다른방식으로 처리했어야 했다. 비효율적
+- 스트림을 통해 통일된 방식으로 처리가능
+
+2. 스트림만들기
+- 1) 컬렉션
+   - Collection
+      - Stream stream()
+      - List, Set 구현 객체에 적용 가능
+- 2) 배열
+   - Arrays
+      - static stream(....)
+- 3)
+   - Stream
+      - .of(T... )
+- 참고)
+   - JDK8 부터
+      - of(...) : 객체 생성 메서드
+<br>
+
+2. 스트림의 연산
+- 1) 중간연산
+   - 스트림 중간 부분에 정의된 메서드
+   - 반환값이 Stream인 형태
+   - 1) skip(), limit()
+      - limit() : 갯수 제한
+      - skip() : 건너 뛰기
+   - 2) filter(), distinct()
+      - filter(Predicate<T> ...) : 스트림을 걸러주는 기능
+      - distinct() : 중복 제거
+      - 중복 제거 기준 : equals() and hashCode()​
+   - 3) sorted()
+      - 정렬 : 기본 정렬 기준 java.lang.Comparable int compareTo(...)
+      - sorted(Comparator ....)
+      - 대안적인 기준 : java.util.Comparator :: int compare(....)​
+   - 4) map()
+      - map(Function<T,R> ...) : 변환 메서드 ​
+   - 5) peek()
+      - forEach와 매개변수가 동일
+      - Stream peek(Consumer<T> ... ) : 중간 연산 : 중간에 값을 확인할 경우 많이 사용
+      - void forEach(Consumer<T> ...) : 최종 연산 : 최종적으로 출력할때 사용​
+   - 6) mapToInt(), mapToLong(), mapToDouble()
+- 2) 최종연산
+   - 가장 끝에 추가된 메서드
+   - 최종 연산이 호출되어야 중간 연산도 수행, 스트림을 소비
+   - 반환값이 Stream이 아닌 형태
+   - 1) forEach()
+   - 2) allMatch(), anyMatch(), noneMatch(), findFirst(), findAny()
+      - boolean allMatch(Predicate ... ) : 전부 참인 경우 참
+      - boolean anyMatch(Predicate ...) : 어떤 것이든 하나라도 참이면 참
+      - boolean noneMatch(Predicate ...) : 전부 거짓일때 참
+      - T findFirst() : 가장 첫번째 스트림의 요소를 반환
+   - 3) count(), sum(), average(),
+      - max() : 정렬후 가장 아래값/ 최대값
+      - min() : 정렬후 가장 위에값/ 최소값
+   - 4) reduce()
+   - 5) collect()
+      - Collector
+      - java.util.stream.Collectors
+   - 6) toList(), toSet(), toMap(), toCollection(), toArray()
+      - toMap() :
+      - toCollection() : List, Set의 하위 클래스 객체
+   - 7) joining()
+   - 8) groupingBy(), partitioningBy()
+- 3) 지연된연산
+   - 중간 연산은 최종 연산이 호출되어야 스트림을 소비하면서 연산이 진행 된다.
+<br>
+
+3. 기본자료형을 다루는 스트림
+- IntStream
+- LongStream
+- DoubleStream
+   - -> 오토박싱, 언박싱이 발생 X -> 성능상 이점
+   - -> 숫자 관련 편의 기능 추가(예 - 통계 관련 기능)
+
+- 일반 스트림 -> 기본 자료형 스트림으로 변환 메서드
+   - mapToInt : IntStream
+   - mapToLong : LongStream
+   - mapToDouble : DoubleStream
+
+- 기본 자료형 스트림 -> 일반 스트림 변환 메서드
+   - boxed()
+
+- IntStream -> Stream<Integer>
+   - 예) sorted() : 일반 스트림에만 존재
+
+- 참고)
+   - IntStream
+      - static IntStream range(시작번호, 종료 번호(미만))
+         - rangeClosed(시작번호, 종료 번호(이하))
+      - IntSummaryStatistics summaryStatistics()
+
+---
+
 ### 6) 입출력(IO)

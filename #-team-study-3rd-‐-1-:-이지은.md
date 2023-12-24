@@ -496,3 +496,61 @@ class Box<T> { // 지네릭 타입 T를 선언
 ---
 
 ### 6) 입출력(IO)
+입출력(I/O)
+java.io
+
+<img src="https://blogfiles.pstatic.net/MjAyMzEwMTNfMjk1/MDAxNjk3MTYzMzI5NTk0.yS26Okm4CmRdirP5cX0G6nSt7nvtbh1XxwKgeyaWn30g.4CefEHaX_p_b3Gs4Q19LscOicVI1MbKO9d1qW1-Vxesg.PNG.dkumylove/image.png?type=w1" />
+
+- 스트림(stream) = 통로
+   - 자바에서 입출력을 입출력을 수행하려면, 즉 어느 한쪽에서 다른 쪽으로 데이터를 전달하려면, 두 대상을 연결하고 데이터를 전송할 수 있는 무언가가 필요한데, 이것을 스트림(stream)이라고 정의
+   - 스트림이란 데이터를 운반하는데 사용되는 연결통로이다.
+      - 스트림은 단방향 통신만 가능하기 때문에 하나의 스트림으로 입력과 출력을 동시에 처리할 수 없다.
+      - 입력과 출력을 동시에 수행하려면 입력을 위한 입력스트림(input stream)과 출력을 위한 출력스트림(output stream), 모두 2개의 스트림이 필요하다.
+
+1. 입출력이란?
+   - Input/Output   입력 / 출력 
+   - 컴퓨터 내부 또는 외부와 프로그램간의 데이터를 주고받는 것
+
+​2. 스트림(stream)
+   - 데이터가 이동하는 통로 
+   - 입력 통로(입력 스트림)
+   - 출력 통로(출력 스트림)
+
+- ​바이트기반 스트림 : 데이터 크기가 바이트 단위 / 1바이트씩 읽어오는 스트림
+   - ​java.io 패키지 : 여러 종류의 스트림(Stream)클래스를 제공
+      - ​바이트(byte) 기반 스트림 : 그램, 멀티미디어 등의 바이너리 데이터를 읽고 출력할 때 사용
+      - ​문자(character) 기반 스트림 : 문자 데이터를 읽고 출력할 때 사용
+<img alt="image" src="https://github.com/dkumylove/Team3Project/assets/146877364/250fcfca-a4d7-4877-8c85-2bee2692e112">
+
+1. 입력 스트림 - InputStream
+   - 기반스트림 : 직접 데이터에 접근하는 스트림
+      - FileInputStream
+      - ByteArraInputStream
+      - int read()  // 1바이트(0~255), -1 → 바이트보다 더 큰 자료형 필요
+      - 반환값을 바이트가 아닌 인트로 설정한이유
+         - 문자열을 다 읽었음을 표기하는 -1을 담기 위해
+   - 보조스트림 : 직접 데이터에 접근X, 다른 스트림에 추가적인 기능부여/ 데코레이터 패턴
+      - FilterInputStream의 하위 클래스
+         - BufferedInputStream : 버퍼기능 추가
+         - DataInputSteeam : 기본자료형으로 데이터 읽기 기능 부여
+      - ObjectInputStream : 객체를 읽을 수 있도록 변환 기능 추가
+2. 출력 스트림 - OutputStream
+   - 기반 스트림 : 직접 데이터에 접근하는 스트림
+      - FileOutputStream : 파일에 출력
+      - ByteArrayOutputStream : 메모리에 출력
+   - 보조 스트림 : 직접 데이터에 접근 X, 다른 스트림에 추가적인 기능부여 / 데코레이터 패턴
+      - FilterOutputStreamdml 하위 클래스
+         - BufferedOutputStream : 버퍼기능 추가(8kb - 기본값)
+         - DataOutputSteeam : 기본자료형으로 데이터 쓰기 기능 부여
+      - ObjectOutputStream : 객체를 쓸 수 있도록 변환 기능 추가
+
+​문자기반 스트림 : 데이터 크기가 문자 단위(유니코드 - 2, 3 바이트)
+1. 입력 스트림 - Reader 
+2. 출력 스트림 - Writer
+
+​표준입출력 : 콘솔에 입력, 출력
+1. System.in : InputStream 
+2. System.out : PrintStream
+3. System.err : PrintStream 
+
+​[입출력 스트림](https://blog.naver.com/dkumylove/223235488650)

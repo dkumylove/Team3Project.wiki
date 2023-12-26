@@ -20,6 +20,8 @@
 - study : [김혜정 : spring](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-2nd-:-%EA%B9%80%ED%98%9C%EC%A0%95(%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B3%B5%EC%8A%B5))
 - study : [송현섭](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-2nd-:-%EC%86%A1%ED%98%84%EC%84%AD)
 - study : [이기흥](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-2nd-:-%EC%9D%B4%EA%B8%B0%ED%9D%A5)
+- study : [이기흥 : MyBatis](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-2nd-:-%EC%9D%B4%EA%B8%B0%ED%9D%A5-:-spring)
+- study : [이기흥 : 웹 MVC(설정, 프레임워크 동작방식)](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-3rd-%E2%80%90-1-:-%EC%9D%B4%EA%B8%B0%ED%9D%A5-:-spring)
 - study : [이다은](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-2nd-:-%EC%9D%B4%EB%8B%A4%EC%9D%80)
 - study : [이다은 : JDBCTemplate](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-2nd-:-%EC%9D%B4%EB%8B%A4%EC%9D%80-%E2%80%90-JDBCTemplate)
 - study : [이지은](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-2nd-:-%EC%9D%B4%EC%A7%80%EC%9D%80)

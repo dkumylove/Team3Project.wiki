@@ -191,4 +191,48 @@ public class Dog implements Animal {
 ### 2) MyBatis와 스프링 연동
 ### 3) 스프링 웹 MVC - 설정, 프레임워크 동작방식
 ### 4) 타임리프
+> ## Thymeleaf
+
+* 자바 웹 및 서버 측 템플릿 엔진
+* HTML, XML, JavaScript, CSS 등과 같은 웹 문서를 생성하기 위한 서버 측 템플릿 엔진으로 사용
+* Spring Framework와 함께 사용
+* 웹 애플리케이션에서 동적으로 데이터를 표시하고 처리하는 데 사용
+* 웹 애플리케이션의 유연성과 확장성을 높여줌
+* 비즈니스 로직과 분리되어 View에 집중 가능
+* 코드를 변경하지 않기 때문에 서버팀과 퍼블팀 간의 협업이 원활함
+* 서버상에서 동작하지 않아도 되기 때문에, 서버 동작 없이 화면을 확인 가능
+
+> ## 템플릿 엔진
+
+* 템플릿 양식(html)과 데이터 모델(DB)에 따른 입력 자료를 결합해서 문서를 출력하는 소프트웨어
+* 코드 양 적음
+* 재사용성 높음
+* 유지보수에 용이
+![](https://velog.velcdn.com/images/andan/post/e0a3dcd6-0150-44e9-8a6e-49f73e78f732/image.png)
+
+
+> ## Thymeleaf 사용 방법
+
+* Gradle
+
+```
+implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+```
+
+* Maven
+
+```
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-thymeleaf</artifactId>
+</dependency>
+```
+
+* 사용 선언
+
+```
+<html xmlns:th="http://www.thymeleaf.org">
+```
+
+[그 외 기능들](https://velog.io/@andan/%EC%95%8C%EC%93%B8%EC%8B%A0%EC%BD%94-Thymeleaf%EB%9E%80-%EB%AC%B4%EC%97%87%EC%9D%BC%EA%B9%8C)
 ### 5) 스프링 웹MVC - 요청 매핑, 메세지, 커맨드객체 검증

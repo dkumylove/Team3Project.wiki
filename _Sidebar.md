@@ -1,6 +1,6 @@
-### 📝객체지향 설계의 5원칙 [SOLID](https://github.com/dkumylove/Team3Project/wiki/%F0%9F%93%9D%EA%B0%9D%EC%B2%B4%EC%A7%80%ED%96%A5-%EC%84%A4%EA%B3%84%EC%9D%98-5%EC%9B%90%EC%B9%99-SOLID)
+#### 📝객체지향 설계의 5원칙 [SOLID](https://github.com/dkumylove/Team3Project/wiki/%F0%9F%93%9D%EA%B0%9D%EC%B2%B4%EC%A7%80%ED%96%A5-%EC%84%A4%EA%B3%84%EC%9D%98-5%EC%9B%90%EC%B9%99-SOLID)
 
-### 📝 팀플 깃허브 [작업순서](https://github.com/dkumylove/Team3Project/wiki/%F0%9F%93%9D-%ED%8C%80%ED%94%8C-%EA%B9%83%ED%97%88%EB%B8%8C-%EC%9E%91%EC%97%85%EC%88%9C%EC%84%9C)
+#### 📝 팀플 깃허브 [작업순서](https://github.com/dkumylove/Team3Project/wiki/%F0%9F%93%9D-%ED%8C%80%ED%94%8C-%EA%B9%83%ED%97%88%EB%B8%8C-%EC%9E%91%EC%97%85%EC%88%9C%EC%84%9C)
 
 
 ## 📖team study

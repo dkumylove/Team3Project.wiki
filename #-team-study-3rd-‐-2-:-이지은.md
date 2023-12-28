@@ -3,6 +3,105 @@ team study 3rd
 
 ## 스프링 복습
 ### 1) 스프링 웹 MVC - 세션, 인터셉터, 쿠키
+
+#### 스프링 MVC 
+#### 1. 세션
+- 개인 서비스 데이터를 직접 서버에 저장 
+- 개인 데이터를 찾으려면?
+   - 브라우저 마다 JSESSIONID 저장 : 개개인의 브라우저를 구분할 수 있는 값
+   - 요청시 마다 요청 헤더 Cookie: JSESSIONID=..... 를 통해서 서버에 전송 
+   - 요청 처리 중에 JSESSIONID -> 서버쪽에 저장된 개인 데이터를 추출 -> session 객체 생성 
+   - HttpServletRequest
+      - HttpSession getSession() //각각 개개인에 대한 데이터가 담겨있는 객체
+- HttpSession session 
+   - setAttribute(String name, Object value)
+   - Object getAttribute(String name)
+   - void removeAttribute(String name)
+   - invalidate() : 세션 비우기 
+
+#### 2.인터셉터
+#### 1) HandlerInterceptor 인터페이스 
+- boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception;
+   - : 컨트롤러 빈 실행 전 호출
+   - : 컨트롤러 빈 실행 전 공통 적인 처리
+   - : true -> 컨트롤러 빈을 호출 실행 
+   - : false -> X
+   - : + 인가(페이지 접근 제한)
+      - 인터셉터 : 가로체다. 흐름을 가로체는 기능
+      - 이후에 스프링 시큐리티 사용 - 인가부분을 프레임워크로 사용하게 됨
+- void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler, ModelAndView modelAndView) throws Exception;
+   - : 컨트롤러 빈 실 행 후, 응답 전 호출 
+   - : 컨틀로러 빈 실 행 후 공통적인 처리 
+- void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) throws Exception;
+   - : 응답 완료 후 호출
+   - : 응답 완료 후 공통적인 정리 작업..
+
+#### ​2) WebMvcConfigurer 인터페이스 : addInterceptors(InterceptorRegistry registry)
+   - → 적용할 URL 패턴 + 인터셉터 객체 
+
+#### 3) Ant 경로 패턴
+   - * : 0개 또는 그 이상의 글자
+   - ** 0개 또는 그 이상의 폴더 경로
+   - ? : 1개 글자
+```java
+/mypage/**
+/mypage
+/mypage/sub
+/mypage/sub/sub2
+```
+
+
+#### 3.쿠키
+왜 사용하는가? - 상태를 유지하고 사용자 경험을 향상시키기 위함
+- 개인 서비스 구현 기술 
+- 개개인을 어떻게 구분?
+   - 1) 브라우저별로 데이터를 저장함으로써 개개인의 데이터를 유지
+
+> 사용자 추적 및 개인화: 쿠키를 사용하여 사용자의 행동을 추적하고, 사용자에 맞는 맞춤화된 콘텐츠를 제공할 수 있습니다. 이를 통해 사용자 경험을 향상시키고 관심사나 활동에 기반한 개인화된 서비스를 제공할 수 있습니다.
+
+- 쿠키 데이터(개개인 구분 데이터)는 서버가 필요한 데이터
+   - 매 요청시마다 요청 헤더(cookie)에 실려서 함께 전송 
+
+> 서블릿<br>
+> 쿠키 등록 <br>
+> 응답 헤더 : Set-Cookie: 키=값; 키=값;<br>
+> <br>
+> HttpServletResponse::addCookie(Cookie cookie)<br>
+> <br>
+> 쿠키 조회 <br>
+> 요청 헤더 : Cookie 항목으로 전송 <br>
+> HttpServletRequest<br>
+> Cookie[] getCookies()<br>
+
+@CookieValue 쿠키명과 동일한 변수명 
+   - 쿠키 개별 조회
+   - 특정 변수에 주입, 형변환도 자동
+
+문제?
+1) 요청시 마다 헤더에 실려서 서버에 전송 : 노출 - 보안에 취약
+   - 개인정보는 절대 사용 불가
+   - 쿠키는 암호화가 필수
+2) 요청시 마다 헤더에 실혀서 서버에 전송 : 전송 데이터가 많아진다. 네트워크에 부담 
+
+​- 이러한 문제점을 해결하기 위한 기술 - 세션 
+
+
+​> 쿠키를 사용하는 이유
+> 세션 관리(Session Management): 쿠키는 사용자의 세션을 유지하는 데 사용됩니다. 세션은 사용자가 웹 사이트에 접속한 동안의 상태를 나타내며, 로그인 상태를 유지하거나 장바구니와 같은 임시 데이터를 저장하는 데 활용됩니다.<br>
+> <br>
+> 사용자 추적 및 개인화: 쿠키를 사용하여 사용자의 행동을 추적하고, 사용자에 맞는 맞춤화된 콘텐츠를 제공할 수 있습니다. 이를 통해 사용자 경험을 향상시키고 관심사나 활동에 기반한 개인화된 서비스를 제공할 수 있습니다.<br>
+> <br>
+> 로그인 정보 저장: 쿠키를 활용하여 사용자의 로그인 정보를 저장하고, 사용자가 다시 방문했을 때 자동으로 로그인되도록 할 수 있습니다.<br>
+> <br>
+> 트래픽 분석: 웹 사이트의 트래픽을 분석하기 위해 쿠키를 사용할 수 있습니다. 특정 페이지의 방문자 수, 이용 패턴 등을 파악하여 웹 사이트를 개선하는 데 활용할 수 있습니다.<br>
+> <br>
+> 언어 및 지역 설정: 사용자가 웹 사이트를 방문할 때 언어 및 지역 설정을 기억하고, 해당 설정에 맞는 콘텐츠를 제공하기 위해 쿠키를 사용할 수 있습니다.<br>
+
+​
+
+
 ### 2) 스프링 웹 MVC - 날짜 값 변환, @PathVariable, 컨트롤러 예외 처리
+
+
 ### 3) 파일업로드, 프로필, 프로퍼티파일
 ### 4) JSON 응답과 요청처리

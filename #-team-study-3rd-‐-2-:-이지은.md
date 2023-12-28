@@ -97,11 +97,50 @@ team study 3rd
 > <br>
 > 언어 및 지역 설정: 사용자가 웹 사이트를 방문할 때 언어 및 지역 설정을 기억하고, 해당 설정에 맞는 콘텐츠를 제공하기 위해 쿠키를 사용할 수 있습니다.<br>
 
-​
-
+----
 
 ### 2) 스프링 웹 MVC - 날짜 값 변환, @PathVariable, 컨트롤러 예외 처리
+#### 1. 날짜 값 변환
+- @DateTimeFormat
+- LocalDate, LocalTime, LocalDateTime .. - JSR310 표준안 - Date&TimeAPI
+- 형식이 일치 하지 않으면 예외 발생
+   - 메세지 코드 typeMismatch
+   - 2023-12-19 (스프링 6 에러발생 x, 스프링 5 에러발생)
+   - 2023.12.19
+   - 2023/12/19
+<br>
 
+   - 메세지코드
+   - 메세지코드.필드명
+   - 메세지코드.커맨드 객체명.필드명
+<br>
+
+   - 메시지코드. 자료형타입
+   - 메시지코드.커맨드 객체명.자료형타입
+<br>
+
+   - typeMismatch.java.time.LocalDate
+<br>
+
+#### 2. @PathVariable : 경로 변수
+<br>
+
+#### 3. 컨트롤러 익셉션 처리하기
+#### 1) @ExceptionHandler
+   - 발생 예외를 정의
+   - 예외발생시 특정 페이지를 노출
+   - 메서드에 자동 주입
+      - 발생한 예외 객체
+      - Model
+      - HttpServletRequest
+      - HttpServletResponse
+      - HttpSession
+<br>
+
+#### 2) @ControllerAdvice
+   - 컨트롤러 실행 전후 공통 기능
+
+-----
 
 ### 3) 파일업로드, 프로필, 프로퍼티파일
 ### 4) JSON 응답과 요청처리

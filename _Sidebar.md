@@ -1,5 +1,8 @@
 ### 📝객체지향 설계의 5원칙 [SOLID](https://github.com/dkumylove/Team3Project/wiki/%F0%9F%93%9D%EA%B0%9D%EC%B2%B4%EC%A7%80%ED%96%A5-%EC%84%A4%EA%B3%84%EC%9D%98-5%EC%9B%90%EC%B9%99-SOLID)
 
+### 📝 팀플 깃허브 [작업순서](https://github.com/dkumylove/Team3Project/wiki/%F0%9F%93%9D-%ED%8C%80%ED%94%8C-%EA%B9%83%ED%97%88%EB%B8%8C-%EC%9E%91%EC%97%85%EC%88%9C%EC%84%9C)
+
+
 ## 📖team study
 <details>
 <summary>1st : 웹기초/ spring</summary>
@@ -18,7 +21,8 @@
 - study : [김현교](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-2nd-:-%EA%B9%80%ED%98%84%EA%B5%90)
 - study : [김혜정 : java](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-2nd-:-%EA%B9%80%ED%98%9C%EC%A0%95)
 - study : [김혜정 : spring](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-2nd-:-%EA%B9%80%ED%98%9C%EC%A0%95(%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B3%B5%EC%8A%B5))
-- study : [송현섭](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-2nd-:-%EC%86%A1%ED%98%84%EC%84%AD)
+- study : [송현섭 : 자바](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-2nd-:-%EC%86%A1%ED%98%84%EC%84%AD)
+- study : [송현섭 : 웹기초](https://github.com/dkumylove/Team3Project/wiki/team-study-1st-%E2%80%90-%EC%9B%B9%EA%B8%B0%EC%B4%88-%EC%86%A1%ED%98%84%EC%84%AD)
 - study : [이기흥 : MyBatis](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-2nd-:-%EC%9D%B4%EA%B8%B0%ED%9D%A5-:-spring)
 - study : [이기흥 : 웹 MVC(설정, 프레임워크 동작방식)](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-3rd-%E2%80%90-1-:-%EC%9D%B4%EA%B8%B0%ED%9D%A5-:-spring)
 - study : [이다은](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-2nd-:-%EC%9D%B4%EB%8B%A4%EC%9D%80)

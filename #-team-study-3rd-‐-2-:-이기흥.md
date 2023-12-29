@@ -261,15 +261,10 @@ showById의 @PathVariable(”id”) 어노테이션을 통해 매개변수 itemI
 - 다른 Controller에서 NullPointerException이 발생하더라도 예외를 처리할 수 없다.
 
 **@ControllerAdvice 어노테이션 사용**
-
-- 모든 컨트롤러에서 발생하는 예외를 처리할 수 있는 클래스를 만들 수 있음
-- 모든 컨트롤러에서 발생하는 Exception ****에 대한 처리를 담당.
-    
-    반환 형식은 예외 처리 결과를 나타냄
-    
 - 새로운 클래스파일을 만들어서 annotation을 붙이기만 하면 된다.
 - 그 다음에 @ExceptionHandler로 처리하고 싶은 예외를 잡아 처리
-- 별도의 속성값이 없이 사용하면 모든 패키지 전역에 있는 컨트롤러를 담당
+- 모든 컨트롤러에서 발생하는 Exception ****에 대한 처리를 담당.
+    반환 형식은 예외 처리 결과를 나타냄
 
 
 

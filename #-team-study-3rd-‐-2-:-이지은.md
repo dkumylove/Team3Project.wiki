@@ -123,10 +123,41 @@ team study 3rd
 <br>
 
 #### 2. @PathVariable : 경로 변수
+   - URI의 일부를 변수로 받아 컨트롤러 메서드에서 사용할 수 있게 해줌
+   - RESTful 웹 서비스에서 경로에 포함된 변수 값을 추출하는 데 사용
+```java
+@Controller
+public class BookController {
+
+    @GetMapping("/books/{bookId}")
+    public String getBook(@PathVariable Long bookId, Model model) {
+        // bookId를 사용하여 책 정보를 조회하고 모델에 추가
+        // ...
+
+        return "bookDetails"; // 뷰 이름 리턴
+    }
+}
+```
+
+   - @GetMapping("/books/{bookId}")은 "/books/" 다음에 오는 경로의 일부를 bookId 변수로 매핑
+   - 이 변수는 메서드의 매개변수로 선언되고, 스프링이 경로 변수 값을 해당 매개변수에 할당
+      - ex) "/books/123" 요청 -> bookId 변수에는 123이 할당, getBook()가 호출
+   - 여러 경로 변수를 사용시 : @PathVariable 어노테이션 사용
+```java
+@GetMapping("/books/{bookId}/chapters/{chapterId}")
+public String getChapter(@PathVariable Long bookId, @PathVariable Long chapterId, Model model) {
+    // bookId와 chapterId를 사용하여 챕터 정보를 조회하고 모델에 추가
+    // ...
+
+    return "chapterDetails"; // 뷰 이름 리턴
+}
+```
+- "/books/{bookId}/chapters/{chapterId}" 패턴의 URI에서 bookId와 chapterId를 추출할 수 있다
 <br>
 
 #### 3. 컨트롤러 익셉션 처리하기
 #### 1) @ExceptionHandler
+   - 특정 예외를 처리
    - 발생 예외를 정의
    - 예외발생시 특정 페이지를 노출
    - 메서드에 자동 주입
@@ -135,12 +166,59 @@ team study 3rd
       - HttpServletRequest
       - HttpServletResponse
       - HttpSession
-<br>
+
 
 #### 2) @ControllerAdvice
    - 컨트롤러 실행 전후 공통 기능
+   - 전역 예외 처리를 정의
+   - 여러 컨트롤러에서 발생하는 예외를 한 곳에서 처리
 
 -----
 
 ### 3) 파일업로드, 프로필, 프로퍼티파일
+#### 스프링 파일 업로드(MultipartFile)
+#### 1. multipart란?
+- <form> 속성 : enctype="multipart/form-data"
+​- multipart  : 요청 헤더
+   - 기본형식 : 일반 양식 데이터의 파트 (키와 값으로 되어있는, 문서가 깨지지 않게하기위한 인코딩방식등이 들어있 문서양식)
+   - 파일 데이터(바이너리 데이터) 파드 
+   - 이두가지는 데이터의 종류가 다르기 때문에 나눠서 받기 위해 멀티파트가 필요
+   - multipart/form-data; boundary=----WebKitFormBoundary9T6Um46NtWRlxAEI
+
+- 기본 양식 content-type 
+   - application/x-www-form-urlencoded
+
+
+
+#### 2. web.xml 설정 
+```java
+<multipart-config>
+    <max-file-size>20971520</max-file-size> <!-- 1MB * 20 하나의 파일 용량 제한--> 
+    <max-request-size>41943040</max-request-size> <!-- 40MB 전체 파일용량 제한--> 
+</multipart-config>
+```
+​
+
+#### 3. MultipartFile 인터페이스
+- 스프링 5버전 
+- 스프링 6.1버전부터는 꼭 리퀘스트파람으로 입력해야함
+
+​
+#### 4. addResourceHandlers 설정
+- 정적경로 설정 
+- 파일 업로드 경로 -> 서버 접근 URL로 연결 
+- MvcConfig 파일
+```java
+ @Override
+public void addResourceHandlers(ResourceHandlerRegistry registry) {
+    registry.addResourceHandler("/**")  // 모든경로
+           .addResourceLocations("classpath:/static/");
+    // 정적자원을 핸들러 할때 사용
+    // "/**" Ant 경로 패턴 : 기본경로의 하위 폴더를 포함한 모든 하위 폴더
+    // 파일 업로드 경로
+    registry.addResourceHandler("/upload/**")
+        .addResourceLocations("file:///C:/app/spring/uploads/");
+}
+```
+
 ### 4) JSON 응답과 요청처리

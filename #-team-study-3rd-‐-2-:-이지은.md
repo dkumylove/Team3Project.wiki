@@ -221,4 +221,48 @@ public void addResourceHandlers(ResourceHandlerRegistry registry) {
 }
 ```
 
+#### @Profile
+- Profile에 따라서 생성되는 빈의 종류를 달리 할 수 있는 방식
+- Spring MVC에서 프로필(Profile)을 사용하는 주요 이유
+   - 환경에 따라 다른 설정을 적용할 수 있도록 하는 것
+   - 동일한 애플리케이션 코드를 여러 환경에서 실행할 때 각 환경에 맞는 설정을 유연하게 관리할 수 있게 해줌 
+
+​
+#### spring.profiles.active
+1) web.xml 
+2) 배포 파일 실행시 
+- java -jar -Dspring.profiles.active=프로필이름 
+
+​
+- 빈을 불리할때 문제
+   - 유동적으로 입력한대로 가능하도로 설정 불
+   - 바뀔수 있는데 코드에 고정하는 것은 좋지 않음
+
+​
+- 프로퍼티 파일을 이용한 프로퍼티 설정
+   - 설정내용/ 설정방식(위치를 치환하는방식)
+- PropertySourcesPlaceholderConfigurer
+
+​
+
+- @Configuration
+```java
+public static PropertySourcesPlaceholderConfigurer properties() {
+   PropertySourcesPlaceholderConfigurer configurer = new PropertySourcesPlaceholderConfigurer();
+      configurer.setLocations(
+            new ClassPathResource("db.properties"),
+            new ClassPathResource("info.properties"));
+   return configurer;
+}
+```
+​
+
+- @Value("${프로퍼티 키값}") : 문자열만 주입가능
+   - 의존주입 필요
+
+---
+
+
 ### 4) JSON 응답과 요청처리
+
+

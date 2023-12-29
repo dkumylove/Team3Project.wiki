@@ -27,7 +27,7 @@
 - study : [이기흥 : 웹 MVC(설정, 프레임워크 동작방식)](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-3rd-%E2%80%90-1-:-%EC%9D%B4%EA%B8%B0%ED%9D%A5-:-spring)
 - study : [이다은](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-2nd-:-%EC%9D%B4%EB%8B%A4%EC%9D%80)
 - study : [이다은 : JDBCTemplate](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-2nd-:-%EC%9D%B4%EB%8B%A4%EC%9D%80-%E2%80%90-JDBCTemplate)
-- study : [이다은 : Mybatis](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-2nd-:-%EC%9D%B4%EB%8B%A4%EC%9D%80-%E2%80%90-JDBCTemplate)
+- study : [이다은 : Mybatis](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-2nd-:-%EC%9D%B4%EB%8B%A4%EC%9D%80-%E2%80%90-MyBatis)
 - study : [이지은](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-2nd-:-%EC%9D%B4%EC%A7%80%EC%9D%80)
 </div>
 </details>

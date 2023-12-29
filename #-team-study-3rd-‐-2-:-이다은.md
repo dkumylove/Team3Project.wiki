@@ -2,7 +2,7 @@ team study 3rd
 🗓️ 스터디 기간 : 12/23~12/29
 
 ## 스프링 복습
-### 3) 파일업로드, 프로필, 프로퍼티파일
+
 ### 📕 스프링 파일 업로드(MultipartFile)
 스프링 프레임워크에서 파일 업로드는 `MultipartFile`라는 클라이언트로부터 전송된 파일을 나타내는 인터페이스를 사용한다. 이 인터페이스는 파일 업로드와 관련된 작업을 수행하며, 주로 웹 애플리케이션에서 HTML 폼을 통해 전송된 파일을 처리하는 데에 쓰인다.
 
@@ -405,7 +405,9 @@ public class DbConfig {
 <br>
 
 ### 🌟 @ConfigurationProperties을 사용하는 방법
+
 #### 1. 프로퍼티 파일에 저장된 키값과 동일한 클래스를 만든다.
+
 ```properties
 file:
   url: /upload/

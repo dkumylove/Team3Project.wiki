@@ -192,7 +192,51 @@ precision, scale(DDL) | BigDecimal 타입에서 사용(BigInteger 가능) precis
    - PageRequest
    - 반환값 Page<T>
 
+---
 
+#### 쿼리 메서드
+​
+- @Query 애노테이션
+   - JPQL
+   - 복잡한 쿼리는 쿼리에노테이션 사용
+​
+- JPQL(Java Persistence Query Language)
+- 엔티티 기준의  SQL, 조회 결과 영속성 상태
+​
+- Querydsl
+​   - 애플리케이션을 개발하려면 데이터를 조회하는 기능은 필수
+   - 쿼리 메서드는 스프링 데이터 JPA에서 제공하는 핵심 기능 중 하나로 Repository 인터페이스에 간단한 네이밍 룰을 이용하여 메서드를 작성하면 원하는 쿼리를 실행
+   - 쿼리메서드를 이용할 때 가장 많이 사용하는 문법으로 find를 사용합니다. 엔티티의 이름은 생략이 가능하며, By 뒤에는 검색할 때 사용할 변수의 이름을 적어준다.
 
+```java
+find + (엔티티 이름) + By + 변수이름
+```
 
+- 쿼리 메서드 Sample 및 JPQL snippet
 
+Keyword | Sample | JPQL snippet
+-- | -- | --
+And | findByLastnameAndFirstname | ... where x.lastname = ?1 and x.firstname = ?2
+Or | findByLastnameOrFirstname | ... where x.lastname = ?1 or x.firstname = ?2
+Is, Equal | findByFirstnamefindByFirstnameIsfindByFirstnameEquals | ... where x.firstname = ?1
+Between | findByStartDateBetween | ... where x.startDate between ?1 and ?2
+LessThan | findByAgeLessThan | ... where x.age < ?1
+LessThanEqual | findByAgeLessThanEqual | ... where x.age <= ?1
+GreaterThan | findByAgeGreaterThan | ... where x.age > ?1
+GreaterThanEqual | findByAgeGreaterThanEqual | ... where x.age >= ?1
+After | findByStartDateAfter | ... where x.startDate > ?1
+Before | findByStartDateBefore | ... where x.startDate < ?1
+isNull, NullisNonNull | findByAge(is)Null | ... where x.age is null
+NotNull | findByAge(Is)NonNull | ... where x.age not null
+Like | findByFirstnameLike | ... where x.firstname like ?1
+NotLike | findByFirstnameNotLike | ... where x.fistname not like ?1
+StartingWith | findByFirstnameStartingWith | ... where x.firstname like ?1 (parameter bound with appended %)
+EndingWith | findByFirstnameEndingWith | ... where x.firstname like ?1 (parameter bound prepended %)
+Containing | findByFirstnameContaining | ... where x.firstname like ?1 (parameter bound wrapped in %)
+OrderBy | findByAgeOrderByLastnameDesc | ... where x.age = ?1 order by x.lastname desc
+Not | findByLastnameNot | ... where x.lastname <> ?1
+In | findByAgeIn(Collection<Age> ages) | ... where x.age in ?1
+NotIn | findByAgeNotIn(Collection<Age> ages) | ... where x.age not in ?1
+True | findByActiveTrue() | ... where x.active = true
+False | findByActiveFalse() | ... where x.active = false
+IgnoreCase | findByFirstnameIgnoreCase | ... where UPPER(x.firstname) = UPPER(?1)

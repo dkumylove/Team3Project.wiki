@@ -9,3 +9,88 @@
 
 ## 스프링 복습
 ### 1) 스프링 Data JPA
+#### 1. JPA 동작 방식
+#### 0) ORM : 객체 <- 번역(ORM) -> DB
+<img src="https://blogfiles.pstatic.net/MjAyMzEyMjJfMjA4/MDAxNzAzMjIzNDIyMTI5.1Yu2v6g39kmt7tRDaWEzcLxp_7cnBD_F1TFv6dWMWncg.TxzkNjAaNcf8hhMFjnBQgcTNklUQQLzIi6-LYOEw8s0g.PNG.dkumylove/image.png?type=w1" />
+
+#### 1) JPA란?
+- **JPA (Java Persistence API)** : ORM 표준 (Object Relational Mapping) : 설계 틀만 제공 : 구연체 없음
+- Hibernate Entity Manager : 제일 많이 사용하는 구연체
+​
+- **자바 영속성 API** 
+- 영속성 : 상태 변화 감지 메모리 (Persistence Context) :  엔테티가 감지되는 메모리 : 변화에 따라서 쿼리가 실행됨
+   - : 데이터 값이 변경 : UPDATE 쿼리 
+   - : 없는 데이터를 추가한 엔티티 : INSERT 쿼리 
+   - : 데이터 제거 : DELETE 쿼리 
+​
+- 동일한 코드 -> 드라이버 변경 -> 플랫폼에 맞는 쿼리 실행 
+​
+- EntityManagerFactory 
+   - -> EntityManager : 엔티티 영속성 관리 
+
+- **JPA 장점**
+   - **특정 데이터베이스에 종속되지 않음**
+      - 애플리케이션 개발을 위해 데이터베이스로 오라클oracle을 사용하여 개발을 진행했다고 가정해보자. 만약 오라클을 오픈소스인 MariaDB로 변경한다면 데이터베이스마다 쿼리문이 다르기 때문에 전체를 수정해야 한다. 따라서 처음 선택한 데이터베이스를 변경하기 어렵다. 하지만 JPA는 추상화한 데이터 접근 계층을 제공한다. 설정 파일에 어떤 데이터베이스를 사용하는지 알려주면 얼마든지 데이터베이스를 변경할 수 있다.
+   - **객체지향적 프로그래밍**
+      - JPA를 사용하면 데이터베이스 설계 중심의 패러다임에서 객체지향적으로 설계가 가능하다. 이를 통해 좀 더 직관적이고 비즈니스 로직에 집중할 수 있도록 도와준다.
+   - **생산성 향상**
+      - 데이터베이스 테이블에 새로운 컬럼이 추가되었을 경우, 해당 테이블의 컬럼을 사용하는 DTO 클래스의 필드도 모두 변경해야 하다. JPA에서는 테이블과 매핑된 클래스에 필드만 추가한다면 쉽게 관리가 가능하다. 또한 SQL문을 직접 작성하지 않고 객체를 사용하여 동작하기 때문에 유지보수 측 .면에서 좋고 재사용성도 증가한다.
+- **JPA 단점**
+   - **복잡한 쿼리 처리**
+      - 통계 처리 같은 복잡한 쿼리를 사용할 경우는 SQL문을 사용하는 게 나을 수도 있다. JPA에서는 Native SQL을 통해 기존의 SQL문을 사용할 수 있지만 그러면 특정 데이터베이스에 종속된다는 단점이 생긴다. 이를 보완하기 위해서 SQL과 유사한 기술인 JPQL을 지원한다.
+   - **성능저하 위험**
+      - 객체 간의 매핑 설계를 잘못했을 때 성능 저하가 발생할 수 있으며, 자동으로 생성되는 쿼리가 들때문에 개발자가 의도하지 않는 쿼리로 인해 성능이 저하되기도 한다.
+   - **학습 시간**
+      - JPA를 제대로 사용하려면 알아야 할 것이 많아서 학습하는 데 시간이 오래 걸린다.
+관계형 데이터베이스를 충분히 알아야 JPA를 잘 사용할 수 있기 때문에 관계형 데이터베이스를 학습한 후 JPA를 사용하기를 권한다.
+
+
+#### 2) JPA 동작 방식
+<img src="https://blogfiles.pstatic.net/MjAyMzEyMjJfODAg/MDAxNzAzMjIzNDU1Mzk0.rcQezzR-_RoEG0iRyfuZ9jX8erw2dWsDgkFTkmoRaO4g.-tXfamHb20M9ImRDf21pO1GTOtP-c87TCDLdMLYoC2og.PNG.dkumylove/image.png?type=w1" />
+
+- 상태변환 감지가 핵샘 
+​
+   - 엔티티 : 엔티티 클래스의 정의 : 테이블의 정의 
+      - : 각각의 엔티티는 데이터 하나 하나 
+      - : 데이터베이스의 테이블에 대응하는 클래스
+​
+   - 엔티티 매니저 팩토리 EntityManagerFactory 
+      - : 엔티티 매니저 인스턴스를 관리하는 주체
+      - : 애플리케이션 실행 시 한 개만 만들어지며 사용자로부터 요청이 오면 엔티티 매니저 팩토리로부터 엔티티 매니저를 생성
+   - 엔티티 매니저  EntityManager : 엔티티의 영속성 관리 
+      - 영속성 컨텍스트에 접근하여 엔티티에 대한 데이터베이스 작업을 제공
+      - 내부적으로 데이터베이스 커넥션을 사용해서 데이터베이스에 접근
+         - 1) find() : 조회, 기본키로 조회, 이미 영속성에 엔티티가 있으면 DB에서 조회 X - 1차 캐시, 성능상 이점 
+            - 기본키만 가지고 조회 : 조회시에는 한계
+            - JPQL(Java Persistence Query Language)
+               - 일반 SQL과는 차이점
+                  - : 문법
+                  - : 조회 결과시 엔티티 : 영속 상태 - 변화 감기 기능
+                  - : 쿼리 : 테이블, 엔디디 기준의 쿼리
+         - 2) persist() : 영속성 컨텍스트에 엔티티를 영속  : 상태 감지 시작
+         - 3) remove() : 영속성 상태 -> 제거 상태 : DELETE
+         - 4) flush() : DB 반영 
+            - 참고)
+               - find(..) 조회 메서드 호출시 flush()가 먼저 진행 되고 -> 조회 
+         - 5) detach() : 영속성 분리 : 상태감지 X
+         - 6) clear() : 영속성 전체 제거
+         - 7) merge() : 분리된 영속성 -> 영속 상태  : 상태 감지 O
+
+#### 3) 영속성 컨텍스트 사용 시 이점
+
+
+#### 4) 영속성 컨텍스트 
+- 엔티티를 영구 저장하는 환경으로 엔티티 매니저를 통해 영속성 컨텍스트에 접근
+
+
+#### 5) 엔티티의 생명주기
+<img src="https://blogfiles.pstatic.net/MjAyMzEyMjZfMjYx/MDAxNzAzNTQ5MDY5NTA2.HB_Uc0QOLZUh-nDJ2UWxMulx0dFBccJvttB47jM9vJkg.IJuVJVn0kSAR4XMwrXLw18PB11Qk0zkLNBg_dPdNAEwg.PNG.dkumylove/image.png?type=w1" />
+
+생명주기 | 내용
+-- | --
+비영속(new) | new 키워드를 통해 생성된 상태로 영속성 컨텍스트와 관련이 없는 상태
+영속(managed) | - 엔티티가 영속성 컨텍스트에 저장된 상태로 영속성 컨텍스트에 의해 관리되는 상태- 영속 상태에서 데이터베이스에 저장되지 않으며, 트랜잭션 커밋 시점에 데이터베이스에 반영
+준영속 상태(detached) | 영속성 컨텍스트에 엔티티가 저장되었다가 분리된 상태
+삭제 상태(removed) | 영속성 컨텍스트와 데이터베이스에 삭제된 상태
+
+

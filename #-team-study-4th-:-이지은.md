@@ -93,4 +93,65 @@
 준영속 상태(detached) | 영속성 컨텍스트에 엔티티가 저장되었다가 분리된 상태
 삭제 상태(removed) | 영속성 컨텍스트와 데이터베이스에 삭제된 상태
 
+---
 
+#### 2. Entity 설계하기
+
+​#### 1) 엔티티 매핑 관련 애노테이션
+- @Entity : 
+   - 엔티티명 : 기본값 : 클래스명
+   - 참고) JPQL(Java Persistence Query Language)
+   - name, value  - 엔티티 명을 직접 설정 
+- @Table 
+   - name : 테이블 명 
+      -  : 엔티티 명 == 테이블명 
+- @Temporal 
+   - Date, Calendar 클래스 관련 : 날짜, 시간, 날짜 + 시간 
+   - 지금은 거의 사용할일이 없음
+   - java.time API  사용시 필요 X
+      - LocalDate, LocalTime, LocalDateTime 
+- @CreatedDate, @LastModifiedDate 
+   - : 엔티티 변화 감지를 통해서 변경(DB와 상관 X)
+   - : 변화 감지를 위한 이벤트 리스너
+
+- 엔티티 매핑 관련 애노테이션
+
+애노테이션 | 설명
+-- | --
+@Entity | 클래스를 엔티티로 선언
+@Table | 엔티티와 매핑할 테이블을 지정
+@Id | 테이블의 기본키에 사용할 속성을 지정
+@GeneratedValue | 키 값을 생성하는 전략 명시(자동증감)오라클 : 시퀀스MySQL : 테이블
+@Lob | BLOB(Binary Large Object : 이진 데이터를 저장), CLOB(Character Large Object : 문자 기반의 대용량 데이터를 저장) 타입 매핑
+@CreationTimestamp | insert 시 시간 자동 저장
+@UpdateTimestamp | update 시 시간 자동 저장
+@Enumerated | enum 타입 매핑
+@Transient | 해당 필드 데이터베이스 매핑 무시
+@Temporal | 날짜 타입 매핑(지금은 거의사용안함)
+@CreatedDate | 엔티티가 생성되어 저장될 때 시간 자동 저장
+@LastModifiedDate | 조회한 엔티티의 값을 변경할 때 시간 자동 저장
+
+
+#### 2) 공통 속성화
+- @MappedSuperclass : 공통 속성화를 위한 상위 클래스 
+- @Column 속성
+   - 테이블을 생성할 때 컬럼에는 다양한 조건들이 들어갑니다. 예를 들면 문자열을 저장하는 VARCHAR 타입은 길이를 설정할 수 있고, 테이블에 데이터를 넣을 때 데이터가 항상 존재해야 하는 Not Null 조건 등이 있습니다.
+   - @Column 어노테이션의 속성을 이용하면 테이블에 매핑되는 컬럼의 이름, 문자열의 최대 저장 길이 등 다양한 제약 조건들을 추가할 수 있습니다.
+
+
+속성 | 설명 | 기본값
+-- | -- | --
+name | 필드와 매핑할 컬럼의 이름 설정 | 객체의 필드 이름
+unique(DDL) | 유니크 제약 조건 설정 | -
+insertable | insert 가능 여부 | true
+updatable | update 가능 여부 | true
+length | String 타입의 문자 길이 제약조건 설정 | 255
+@nullable(DDL) | null 값의 허용 여부 설정, false로 설정하면 DDL 생성시에 not null 제약조건 추가 | -
+@columnDefinition | 데이터베이스 컬럼 정보 직접 기술@Column(columnDefinition = "varchar(5) default '10' not null")직접정의, 권장하지 않음 | -
+precision, scale(DDL) | BigDecimal 타입에서 사용(BigInteger 가능) precision은 소수점을 포함한 전체 자리수이고, scale은 소수점 자시수 Double과 float 타입에는 적용되지 않음. | -
+
+#### 3) @IdClass
+- : 기본키를 여러 컬럼을 조합해서 생성
+- : 게시글 조회수 - UV
+   - 브라우저 정보(User-Agent) + IP + 회원번호(0) : UID + 게시글 번호(ID)
+- 동등성비교 꼭 필요함 @EqualsAndHashCode

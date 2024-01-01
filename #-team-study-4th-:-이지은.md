@@ -195,7 +195,7 @@ precision, scale(DDL) | BigDecimal 타입에서 사용(BigInteger 가능) precis
 ---
 
 #### 쿼리 메서드
-​
+
 - @Query 애노테이션
    - JPQL
    - 복잡한 쿼리는 쿼리에노테이션 사용
@@ -240,3 +240,58 @@ NotIn | findByAgeNotIn(Collection<Age> ages) | ... where x.age not in ?1
 True | findByActiveTrue() | ... where x.active = true
 False | findByActiveFalse() | ... where x.active = false
 IgnoreCase | findByFirstnameIgnoreCase | ... where UPPER(x.firstname) = UPPER(?1)
+
+---
+
+#### 연관 관계 매핑 
+#### 1. 일대일(1:1) : @OneToOne  : 이너조인과 비슷
+
+- 회원 - 주소
+- 외래키가 만들어질때 유니크 제약조건이 걸리게 됨
+
+#### 2. 일대다(1:N) : @OneToMany : 회원 : 주문관계
+- 일 : 회원
+- 다 : 게시글
+- @ManyToOne 없으면 실행 불가
+- 연관관계 주인을 명시 : 필수 : 관계를 통제할수 있는 쪽이 주인 : 외래키가 있는 쪽이 주인임
+   - 1) Many 쪽이 주인
+   - 2) 외래키가 있는 쪽
+- 연관관계주인
+   - 1) 데이터 수정, 삭제 가능
+   - 연관관계의 주인은 외래키가 있는 곳으로 설정
+   - 연관 관계의 주인이 외래키를 관리(등록, 수정, 삭제)
+   - 주인이 아닌 쪽은 연관 관계 매핑 시 mappedBy 속성의 값으로 연관 관계 주인을 설정
+   - 주인이 아닌 쪽은 읽기만 가능
+- mappedBy : 연관관계 주인 명시
+​
+- StackOverFlowError : 메모리 부족 발생
+- Lombok : tostring()
+   - : getter를 통해서 출력
+   - 무한반복 : 순환참조 발생
+   - ex) 
+   - 참조변수를 출력 -> toString() ...
+- member -> getItems() -> toString() -> getMember() -> toString() -> getItems() ->  toString() -> getMember() -> getItems() -> toString() -> getMember()
+- 해결방법 2가지
+   - 1) 설정파일로 설정
+   - 2) 롬복에서  toString() 상세 설정
+      - @ToString
+         - .Exclude
+            - @ToString.Exclude
+         - .Include
+
+#### 3. 다대일(N:1) : @ManyToOne : 주문: 회원관계  ☆☆ 가장 많이 사용★★
+- 다 : 게시글
+- 일 : 회원
+​
+- 참고)
+   - @JoinColum : 외래키로 설정되는 필드명을 직접 설정
+   - 외래키 : Many쪽 생성
+
+#### 4. 다대다(N:M) : @ManyToMany : 
+- 게시글 - 해시태그
+   - 게시글1 - 태그1, 태그2
+   - 게시글2 - 태그1, 태그3
+   - 게시글3 - 태그2, 태그3
+   - 태그1 - 게시글1, 게시글2
+- 외래키가 생성되지 않는다.
+- 다대다 관계는 관계를 연결하기 위한 중간 테이블이 생성된다.

@@ -97,7 +97,8 @@
 
 #### 2. Entity 설계하기
 
-​#### 1) 엔티티 매핑 관련 애노테이션
+#### 1) 엔티티 매핑 관련 애노테이션
+
 - @Entity : 
    - 엔티티명 : 기본값 : 클래스명
    - 참고) JPQL(Java Persistence Query Language)
@@ -155,3 +156,43 @@ precision, scale(DDL) | BigDecimal 타입에서 사용(BigInteger 가능) precis
 - : 게시글 조회수 - UV
    - 브라우저 정보(User-Agent) + IP + 회원번호(0) : UID + 게시글 번호(ID)
 - 동등성비교 꼭 필요함 @EqualsAndHashCode
+
+--- 
+
+#### Repository 설계하기
+
+- CrudRepository 인터페이스
+- JpaRepositoy 인터페이스
+   - flush()
+
+- DAO 클래스 대체 
+   - 프롭시 형태이기때문에 인테페이스 정의
+
+1. JpaRepository 인터페이스  : 상속 
+​2. JpaRepository에서 지원하는 메서드 
+```java
+- S save(S entity) : persist(...) : 영속성 상태로 추가 
+- S saveAndFlush(S entity) : persist() + flush()
+- List<S> saveAll(Collection<S> ...) 
+- List<S> saveAllAndFlush(....)
+- void flush()
+- void delete(T entity) : remove(...)
+- count()
+- Iterable findAll() 
+- S findOne(..)
+- S findById(기본키)
+```
+
+- 참고) find로 시작하는 메서드 : 영속 상태 
+     -  get로 시작하는 메서드 : 비영속 상태 - 상태변화 감지 X
+  
+- flush() : 상태 변화 감지 -> DB 에 반영
+​
+- ☆Pageable 인터페이스 : 페이징 관련 기능, 설정
+   - PageRequest
+   - 반환값 Page<T>
+
+
+
+
+

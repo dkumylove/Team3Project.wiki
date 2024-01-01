@@ -295,3 +295,26 @@ IgnoreCase | findByFirstnameIgnoreCase | ... where UPPER(x.firstname) = UPPER(?1
    - 태그1 - 게시글1, 게시글2
 - 외래키가 생성되지 않는다.
 - 다대다 관계는 관계를 연결하기 위한 중간 테이블이 생성된다.
+
+--- 
+
+#### 지연로딩
+
+- 1) FetchType.EAGER : 즉시로딩 - 처음부터 join 형태로 SQL 수행
+   - 너무 많은 테이블을 처음부터 조인 : 성능 저하
+   - 모든테이블이 모든 로직에서 필요한것 아니무로
+- 2) FetchType.LAZY : 지연로딩 - 메인 엔티티 쿼리만 수행, 필요할 때만 2차 쿼리 형태 실
+   - 글로벌 전략 : 지연로딩 기본
+      - 필요할 땐 부분적으로 즉시로딩 전략 사용 - Fetch 조인 ( n + 1 문제) : ex) exam02 : Ex06Test : test3
+         - n + 1 문제 해결방법 : ☆☆☆☆면접 단골문제
+            - JPQL - FETCH
+            - @EntityGraph : 즉시 로딩할 엔티티 명시
+            - QueryDsl 쿼리 빌딩(fetchJoin())
+         - JPQL에서 성능 최적화를 위해 제공하는 기능(SQL에서의 페치 조인과 다른 개념)
+         - 연관된 엔티티나 컬렉션을 한 번에 같이 조회
+         - 명령어 : JOIN FETCH
+         - 문법 : [LEFT [OUTER] | INNER ] JOIN FETCH 조인경로
+   - 엔티티하나만 가동 나머지는 필요할때만 가져오는 방법
+- 여러개의 테이블이 연결되며 많은 조인을 실행시 많은 연결로 성능의 저하 발생하기 때
+
+---

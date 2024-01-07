@@ -62,10 +62,10 @@ public class Calendar {
             }
         }
 
-        // YearMonth 객체 생성
+        // 입력받은 년도와 월에 해당하는 YearMonth 객체 생성
         YearMonth yearMonth = YearMonth.of(year, month);
 
-        // 해당 월의 첫 날
+        // 해당 월의 첫 날 
         LocalDate firstDay = yearMonth.atDay(1);
 
         // 해당 월의 마지막 날

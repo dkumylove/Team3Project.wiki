@@ -1,4 +1,4 @@
-# team study 4th
+# team study 5th
 🗓️ 스터디 기간 : 1/6~1/12
 
 ----

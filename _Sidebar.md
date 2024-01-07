@@ -77,4 +77,4 @@
 - study : [김혜정]()
 - study : [이기흥]()
 - study : [이다은]()
-- study : [이지은]()
+- study : [이지은](https://github.com/dkumylove/Team3Project/wiki/%23-team-study-5th-%E2%80%90-%EC%A7%80%EC%9D%80)
